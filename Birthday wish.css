@@ -1,0 +1,510 @@
+/* =====================================
+   HAPPY BIRTHDAY WEBSITE
+   COMPLETE CSS
+===================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #4b102d;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* =====================================
+   ALL PAGES
+===================================== */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s ease;
+}
+
+
+/* =====================================
+   COMMON TEXT
+===================================== */
+
+.small {
+    color: #f8c5d4;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    color: #ffd4df;
+    margin-bottom: 15px;
+}
+
+.gallery-text {
+    color: #f8dce5;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px auto 35px;
+}
+
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button {
+    background: #f18aa8;
+    color: #431329;
+    border: none;
+    padding: 17px 38px;
+    border-radius: 40px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #ff9ebc;
+}
+
+
+/* =====================================
+   PAGE 1 - WELCOME
+===================================== */
+
+#welcome {
+    background: linear-gradient(
+        135deg,
+        #300b20,
+        #68183e,
+        #3b1028
+    );
+}
+
+.welcome-content {
+    max-width: 750px;
+    width: 100%;
+    animation: fadeIn 2s ease;
+}
+
+.welcome-content h2 {
+    color: #ff8eae;
+    font-size: 40px;
+    margin-bottom: 35px;
+}
+
+.intro {
+    font-size: 19px;
+    line-height: 2;
+    color: #f9dce5;
+    margin-bottom: 35px;
+}
+
+
+/* =====================================
+   PAGE 2 - GALLERY
+===================================== */
+
+#gallery {
+    background: linear-gradient(
+        135deg,
+        #390d26,
+        #681a40,
+        #351025
+    );
+}
+
+.gallery-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery-content h1 {
+    font-size: clamp(32px, 5vw, 55px);
+}
+
+.section-heading {
+    color: #ffb3ca;
+    font-size: 34px;
+    margin: 50px 0 25px;
+}
+
+
+/* =====================================
+   20 PHOTO GRID
+===================================== */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin: 35px 0 60px;
+}
+
+.photo {
+    background: #fff0f4;
+    padding: 10px 10px 18px;
+    border-radius: 10px;
+    color: #6b2441;
+    box-shadow: 0 8px 25px #17000e66;
+    transition: 0.4s ease;
+    overflow: hidden;
+}
+
+.photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.photo:hover {
+    transform: translateY(-10px) scale(1.04);
+    z-index: 2;
+}
+
+/* Image poori nazar aaye is liye contain + background */
+.photo img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #2b0a1b;
+    border-radius: 6px;
+    display: block;
+}
+
+.photo p {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   5 VIDEO GALLERY
+===================================== */
+
+.video-heading {
+    margin-top: 65px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    margin: 35px 0 50px;
+}
+
+.video-card {
+    background: #fff0f4;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px #17000e66;
+    transition: 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 35px #0007;
+}
+
+.video-card video {
+    width: 100%;
+    max-height: 350px;
+    border-radius: 10px;
+    background: #210817;
+    display: block;
+    object-fit: contain;
+}
+
+.video-card p {
+    color: #702542;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 15px 0 5px;
+}
+
+
+/* =====================================
+   PAGE 3 - LOVE LETTER
+===================================== */
+
+#letter {
+    position: relative;
+    overflow: hidden;
+    background: #270817;
+    min-height: 100vh;
+}
+
+.background-slideshow {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.35;
+    filter: blur(2px);
+    transition: background-image 1s ease;
+    animation: zoom 12s infinite alternate;
+}
+
+.letter-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.letter-paper {
+    background: rgba(255, 239, 232, 0.94);
+    color: #5b1735;
+    padding: 45px;
+    border-radius: 15px;
+    box-shadow: 0 10px 50px #0008;
+    text-align: left;
+    line-height: 1.9;
+    border: 3px solid #f7b6c9;
+}
+
+.letter-paper h1 {
+    color: #8e2850;
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.letter-paper h2 {
+    text-align: center;
+    color: #c34b75;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.letter-paper p {
+    font-size: 17px;
+    margin: 18px 0;
+}
+
+.letter-paper .love-you {
+    margin-top: 30px;
+    color: #d33e70;
+}
+
+.ending {
+    text-align: center;
+    font-weight: bold;
+}
+
+.signature {
+    text-align: right;
+    color: #a22f59;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.last-line {
+    color: #ffdce7;
+    margin-top: 25px;
+    font-style: italic;
+    font-size: 17px;
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================
+   FADE ANIMATION
+===================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   BACKGROUND ZOOM
+===================================== */
+
+@keyframes zoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .photo img {
+        height: 200px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 35px 15px;
+    }
+
+    .small {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .welcome-content h2 {
+        font-size: 30px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .photo img {
+        height: 180px;
+    }
+
+    .photo p {
+        font-size: 12px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .video-card video {
+        max-height: 280px;
+    }
+
+    .section-heading {
+        font-size: 27px;
+    }
+
+    .letter-paper {
+        padding: 25px 18px;
+    }
+
+    .letter-paper h1 {
+        font-size: 26px;
+    }
+
+    .letter-paper h2 {
+        font-size: 21px;
+    }
+
+    .letter-paper p {
+        font-size: 15px;
+    }
+
+    .last-line {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+
+    .photo-grid {
+        gap: 9px;
+    }
+
+    .photo {
+        padding: 7px 7px 13px;
+    }
+
+    .photo img {
+        height: 145px;
+    }
+
+}
